@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1016 Supply Co. | Checkout</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#0d0d0d;color:#f5f5f5;}
+header{background:#000;padding:1rem 2rem;position:sticky;top:0;z-index:1000;}
+.navbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+.logo img{height:50px;}
+.nav-links{list-style:none;display:flex;gap:1.5rem;}
+.nav-links li a{text-decoration:none;color:#fff;font-weight:600;}
+.nav-links li a:hover{color:#ff4444;}
+.hamburger{display:none;flex-direction:column;cursor:pointer;gap:4px;}
+.hamburger span{width:25px;height:3px;background:#fff;}
+.checkout-container{padding:4rem 2rem;max-width:900px;margin:0 auto;}
+.checkout-container h2{color:#ff4444;margin-bottom:2rem;text-align:center;font-size:2rem;}
+.order-summary, .customer-info{background:#1a1a1a;padding:1.5rem;border-radius:12px;margin-bottom:2rem;}
+.order-summary h3, .customer-info h3{color:#ff4444;margin-bottom:1rem;}
+.order-summary table{width:100%;border-collapse:collapse;}
+.order-summary th, .order-summary td{padding:10px;text-align:left;border-bottom:1px solid #333;}
+.order-summary img{width:60px;height:60px;object-fit:cover;border-radius:8px;}
+.customer-info label{display:block;margin-bottom:0.5rem;margin-top:1rem;}
+.customer-info input, .customer-info select{width:100%;padding:8px;border-radius:6px;border:none;background:#222;color:#fff;}
+.place-order{background:#ff4444;color:#fff;padding:0.8rem 2rem;margin-top:1rem;border:none;border-radius:30px;font-weight:700;cursor:pointer;font-size:1rem;}
+.place-order:hover{background:#fff;color:#000;}
+footer{text-align:center;padding:1rem;background:#000;color:#777;margin-top:2rem;}
+@media(max-width:768px){.order-summary table th, .order-summary table td{font-size:0.9rem;}}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="navbar">
+    <div class="logo"><a href="index.html"><img src="g2.png" alt="1016 Supply Co."></a></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#products">Shop</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<!-- Checkout Section -->
+<section class="checkout-container">
+  <h2>Checkout</h2>
+
+  <!-- Order Summary -->
+  <div class="order-summary">
+    <h3>Order Summary</h3>
+    <table id="orderTable">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="total" id="orderTotal" style="text-align:right;margin-top:1rem;font-weight:bold;color:#ff4444;">Total: ₱0</div>
+  </div>
+
+  <!-- Customer Info -->
+  <div class="customer-info">
+    <h3>Customer Information</h3>
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" required>
+
+    <label for="contact">Contact Number:</label>
+    <input type="text" id="contact" required>
+
+    <label for="address">Address:</label>
+    <input type="text" id="address" required>
+
+    <label for="payment">Payment Method:</label>
+    <select id="payment" required>
+      <option value="GCash">GCash</option>
+      <option value="Card">Card</option>
+      <option value="COD">Cash on Delivery</option>
+    </select>
+
+    <button class="place-order" id="placeOrderBtn">Place Order</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 1016 Supply Co. | Built for the Culture</p>
+</footer>
+
+<script>
+// Hamburger toggle
+const hamburger=document.getElementById("hamburger");
+const navLinks=document.querySelector(".nav-links");
+hamburger.addEventListener("click",()=>navLinks.classList.toggle("open"));
+
+// Load cart
+function loadCart(){return JSON.parse(localStorage.getItem("cart"))||[];}
+function saveCart(cart){localStorage.setItem("cart",JSON.stringify(cart));}
+
+function renderOrderSummary(){
+  const cart=loadCart();
+  const tbody=document.querySelector("#orderTable tbody");
+  tbody.innerHTML="";
+  let total=0;
+  cart.forEach(item=>{
+    const subtotal=item.price*item.qty;
+    total+=subtotal;
+    const tr=document.createElement("tr");
+    tr.innerHTML=`
+      <td><img src="${item.image}" alt="${item.name}"></td>
+      <td>${item.name}</td>
+      <td>₱${item.price}</td>
+      <td>${item.qty}</td>
+      <td>₱${subtotal}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+  document.getElementById("orderTotal").textContent="Total: ₱"+total;
+}
+
+renderOrderSummary();
+
+// Place Order
+document.getElementById("placeOrderBtn").addEventListener("click",()=>{
+  const name=document.getElementById("name").value.trim();
+  const contact=document.getElementById("contact").value.trim();
+  const address=document.getElementById("address").value.trim();
+  const payment=document.getElementById("payment").value;
+
+  if(!name || !contact || !address || !payment){
+    alert("Please fill in all required fields!");
+    return;
+  }
+
+  // Here you could add real payment processing integration
+  alert(`Thank you, ${name}! Your order has been placed.\nPayment method: ${payment}`);
+  localStorage.removeItem("cart");
+  renderOrderSummary();
+});
+</script>
+
+</body>
+</html>

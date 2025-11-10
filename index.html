@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1016 Supply Co. | Streetwear Culture</title>
+<link rel="icon" type="" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#0d0d0d;color:#f5f5f5;}
+header{background:#000;padding:1rem 2rem;position:sticky;top:0;z-index:1000;}
+.navbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+.logo img{height:50px;}
+.nav-links{list-style:none;display:flex;gap:1.5rem;}
+.nav-links li a{text-decoration:none;color:#fff;font-weight:600;}
+.nav-links li a:hover{color:#ff4444;}
+.hamburger{display:none;flex-direction:column;cursor:pointer;gap:4px;}
+.hamburger span{width:25px;height:3px;background:#fff;}
+.icons{display:flex;align-items:center;gap:1rem;}
+.cart-icon{cursor:pointer;font-size:1.4rem;position:relative;}
+.cart-count{position:absolute;top:-8px;right:-10px;background:#ff4444;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:50%;}
+.search-bar{padding:0.4rem 0.8rem;border-radius:20px;border:none;font-size:0.9rem;width:200px;}
+
+/* Hero */
+.hero{height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;background:url('hero-bg.jpg') center/cover no-repeat;position:relative;}
+.hero::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);}
+.hero-content{position:relative;z-index:2;color:#fff;}
+.hero-content h1{font-size:3rem;font-weight:800;margin-bottom:1rem;color:#ff4444;}
+.hero-content p{font-size:1.2rem;margin-bottom:2rem;}
+.shop-btn{background:#ff4444;color:#fff;padding:0.8rem 1.5rem;border-radius:30px;text-decoration:none;font-weight:600;}
+.shop-btn:hover{background:#fff;color:#000;}
+
+/* Products */
+#products{padding:4rem 2rem;}
+#products h2{text-align:center;color:#ff4444;margin-bottom:2rem;font-size:2rem;}
+.product-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:1rem;}
+.product{background:#1a1a1a;padding:1rem;border-radius:12px;text-align:center;transition:0.3s;cursor:pointer;}
+.product:hover{background:#ff4444;}
+.product img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:0.5rem;}
+.product h3{margin-bottom:0.5rem;color:#fff;}
+.product p{color:#ccc;margin-bottom:0.3rem;}
+.add-to-cart{background:#ff4444;color:#fff;padding:0.5rem 1rem;border:none;border-radius:8px;cursor:pointer;font-weight:600;}
+.add-to-cart:hover{background:#fff;color:#000;}
+
+/* About & Contact */
+#about,#contact{padding:4rem 2rem;text-align:center;}
+#about h2,#contact h2{color:#ff4444;margin-bottom:1rem;font-size:2rem;}
+#about p,#contact p{max-width:700px;margin:0 auto;font-size:1.1rem;line-height:1.7;color:#ccc;}
+.quote{font-style:italic;font-size:1.2rem;color:#f5f5f5;margin-top:2rem;}
+
+footer{text-align:center;padding:1rem;background:#000;color:#777;margin-top:2rem;}
+
+@media(max-width:1200px){.product-grid{grid-template-columns:repeat(4,1fr);}}
+@media(max-width:768px){.product-grid{grid-template-columns:repeat(2,1fr);}
+.nav-links{position:absolute;top:70px;right:0;background:#000;flex-direction:column;width:220px;height:0;overflow:hidden;transition:0.3s;}
+.nav-links.open{height:220px;padding:1rem 0;}
+.hamburger{display:flex;}}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="navbar">
+    <div class="logo"><a href="#"><img src="g2.png" alt="1016 Supply Co."></a></div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="icons">
+      <input type="text" class="search-bar" id="searchInput" placeholder="Search Products...">
+      <span class="cart-icon" id="cartIcon">🛒<span class="cart-count" id="cartCount">0</span></span>
+    </div>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>1016 Supply Co.</h1>
+    <p>Streetwear Made for Culture. Wear the Statement.</p>
+    <a href="#products" class="shop-btn">Shop Now</a>
+  </div>
+</section>
+
+<!-- Products -->
+<section id="products">
+  <h2>Our Collection</h2>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- About -->
+<section id="about" style="background-color:#1a1a1a;">
+  <h2>About 1016 Supply Co.</h2>
+  <p>1016 Supply Co. is more than a brand — it’s a movement. Inspired by raw street culture, every piece tells a story of identity, rebellion, and authenticity.</p>
+  <p class="quote">“Wear what speaks louder than words.”</p>
+</section>
+
+<!-- Contact -->
+<section id="contact" style="background-color:#242121d7;">
+  <h2>Contact Us</h2>
+  <p>Got questions? Collabs? Hit us up.</p>
+  <p>Email: <a href="mailto:info@1016supplyco.com">info@1016supplyco.com</a></p>
+</section>
+
+<footer>
+  <p>© 2025 1016 Supply Co. | Built for the Culture</p>
+</footer>
+
+<script>
+// Hamburger toggle
+const hamburger = document.getElementById("hamburger");
+const navLinks = document.querySelector(".nav-links");
+hamburger.addEventListener("click",()=>navLinks.classList.toggle("open"));
+
+// Products data
+const products=[
+{name:"Mary (Blue)",price:550,image:"M.jpg"},
+    {name:"Mary (Red)",price:550,image:"MM.jpg"},
+    {name:"Bone Wave (Mint)",price:550,image:"W.jpg"},
+    {name:"Bone Wave (Khaki)",price:550,image:"WW.jpg"},
+    {name:"Bone Wave (Olive Green)",price:550,image:"WWW.jpg"},
+    {name:"Bone Wave (Pink)",price:550,image:"WWWW.jpg"},
+    {name:"Cupid (Grey)",price:550,image:"CP.jpg"},
+    {name:"Cupid (Violet)",price:550,image:"CCPP.jpg"},
+    {name:"Eyes (Red)",price:550,image:"E.jpg"},
+    {name:"Eyes",price:550,image:"EE.jpg"},
+    {name:"Eyes (White)",price:550,image:"EEEE.jpg"},
+    {name:"Eyes",price:550,image:"EEE.jpg"},
+    {name:"Y2K (White)",price:550,image:"Y2K.jpg"},
+    {name:"Y2K",price:550,image:"Y22K.jpg"},
+    {name:"Y2K (Black)",price:550,image:"SB.jpg"},
+    {name:"Y2K",price:550,image:"SBB.jpg"},
+    {name:"Arch Angel (Red)",price:550,image:"AAA.jpg"},
+    {name:"Arch Angel",price:550,image:"AA.jpg"},
+    {name:"Arch Angel (Black)",price:550,image:"AAAAA.jpg"},
+    {name:"Arch Angel",price:550,image:"AAAA.jpg"}];
+
+// Cart Functions
+function loadCart(){return JSON.parse(localStorage.getItem("cart"))||[];}
+function saveCart(cart){localStorage.setItem("cart",JSON.stringify(cart));}
+function updateCartCount(){document.getElementById("cartCount").textContent=loadCart().reduce((sum,item)=>sum+item.qty,0);}
+
+// Add to cart
+function addToCart(product){
+  const cart=loadCart();
+  const existing=cart.find(item=>item.name===product.name);
+  if(existing){existing.qty+=1;} else{cart.push({...product,qty:1});}
+  saveCart(cart);
+  updateCartCount();
+  alert(product.name+" added to cart!");
+}
+
+// Render Products
+function renderProducts(filtered=products){
+  const grid=document.getElementById("productGrid");
+  grid.innerHTML=""; // clear previous
+  filtered.forEach(product=>{
+    const div=document.createElement("div");
+    div.className="product";
+    div.innerHTML=`
+      <img src="${product.image}" alt="${product.name}">
+      <h3>${product.name}</h3>
+      <p>₱${product.price}</p>
+      <button class="add-to-cart">Add to Cart</button>
+    `;
+    div.querySelector(".add-to-cart").addEventListener("click",()=>addToCart(product));
+    grid.appendChild(div);
+  });
+}
+
+// Cart Icon click -> go to cart.html
+document.getElementById("cartIcon").addEventListener("click",()=>{
+  window.location.href="cart.html";
+});
+
+// Search functionality
+document.getElementById("searchInput").addEventListener("input",(e)=>{
+  const searchTerm=e.target.value.toLowerCase();
+  const filtered=products.filter(p=>p.name.toLowerCase().includes(searchTerm));
+  renderProducts(filtered);
+});
+
+renderProducts();
+updateCartCount();
+</script>
+
+</body>
+</html>

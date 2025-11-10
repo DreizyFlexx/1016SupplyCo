@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1016 Supply Co. | Cart</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#0d0d0d;color:#f5f5f5;}
+header{background:#000;padding:1rem 2rem;position:sticky;top:0;z-index:1000;}
+.navbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+.logo img{height:50px;}
+.nav-links{list-style:none;display:flex;gap:1.5rem;}
+.nav-links li a{text-decoration:none;color:#fff;font-weight:600;}
+.nav-links li a:hover{color:#ff4444;}
+.hamburger{display:none;flex-direction:column;cursor:pointer;gap:4px;}
+.hamburger span{width:25px;height:3px;background:#fff;}
+.cart-container{padding:4rem 2rem;}
+.cart-container h2{color:#ff4444;margin-bottom:2rem;text-align:center;font-size:2rem;}
+.cart-table{width:100%;border-collapse:collapse;margin-bottom:2rem;}
+.cart-table th, .cart-table td{padding:12px 10px;text-align:center;}
+.cart-table th{background:#1a1a1a;color:#ff4444;}
+.cart-table td{background:#222;}
+.cart-table img{width:80px;height:80px;object-fit:cover;border-radius:8px;}
+.qty-input{width:50px;padding:4px;text-align:center;border-radius:6px;border:none;background:#333;color:#fff;}
+.remove-btn{background:#ff4444;color:#fff;padding:5px 10px;border:none;border-radius:6px;cursor:pointer;font-weight:600;}
+.remove-btn:hover{background:#fff;color:#000;}
+.total{font-size:1.3rem;text-align:right;margin-bottom:1rem;}
+.checkout-btn{background:#ff4444;color:#fff;padding:0.8rem 2rem;border:none;border-radius:30px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;}
+.checkout-btn:hover{background:#fff;color:#000;}
+footer{text-align:center;padding:1rem;background:#000;color:#777;margin-top:2rem;}
+@media(max-width:768px){.cart-table th,.cart-table td{font-size:0.9rem;}}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="navbar">
+    <div class="logo"><a href="index.html"><img src="g2.png" alt="1016 Supply Co."></a></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#products">Shop</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<!-- Cart Section -->
+<section class="cart-container">
+  <h2>Your Cart</h2>
+  <table class="cart-table" id="cartTable">
+    <thead>
+      <tr>
+        <th>Image</th>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <div class="total" id="cartTotal">Total: ₱0</div>
+  <a href="checkout.html" class="checkout-btn">Proceed to Checkout</a>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 1016 Supply Co. | Built for the Culture</p>
+</footer>
+
+<script>
+// Hamburger toggle
+const hamburger = document.getElementById("hamburger");
+const navLinks = document.querySelector(".nav-links");
+hamburger.addEventListener("click",()=>navLinks.classList.toggle("open"));
+
+// Load cart from localStorage
+function loadCart(){return JSON.parse(localStorage.getItem("cart"))||[];}
+function saveCart(cart){localStorage.setItem("cart",JSON.stringify(cart));}
+function updateCartDisplay(){
+  const cart=loadCart();
+  const tbody=document.querySelector("#cartTable tbody");
+  tbody.innerHTML="";
+  let total=0;
+  cart.forEach((item,index)=>{
+    const subtotal=item.price*item.qty;
+    total+=subtotal;
+    const tr=document.createElement("tr");
+    tr.innerHTML=`
+      <td><img src="${item.image}" alt="${item.name}"></td>
+      <td>${item.name}</td>
+      <td>₱${item.price}</td>
+      <td><input type="number" min="1" value="${item.qty}" class="qty-input" data-index="${index}"></td>
+      <td>₱${subtotal}</td>
+      <td><button class="remove-btn" data-index="${index}">Remove</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  document.getElementById("cartTotal").textContent="Total: ₱"+total;
+  attachEvents();
+}
+
+// Attach quantity change and remove button events
+function attachEvents(){
+  document.querySelectorAll(".qty-input").forEach(input=>{
+    input.addEventListener("change",function(){
+      const index=parseInt(this.getAttribute("data-index"));
+      const cart=loadCart();
+      cart[index].qty=parseInt(this.value) || 1;
+      saveCart(cart);
+      updateCartDisplay();
+    });
+  });
+  document.querySelectorAll(".remove-btn").forEach(btn=>{
+    btn.addEventListener("click",function(){
+      const index=parseInt(this.getAttribute("data-index"));
+      const cart=loadCart();
+      cart.splice(index,1);
+      saveCart(cart);
+      updateCartDisplay();
+    });
+  });
+}
+
+updateCartDisplay();
+</script>
+</body>
+</html>
